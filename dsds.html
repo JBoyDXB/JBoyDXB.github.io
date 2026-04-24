@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clickjacking Lab</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        /* This is the container the bot will see */
+        .wrapper {
+            width: 800px;
+            height: 600px;
+            position: relative;
+            background-color: white;
+        }
+
+        /* The target Admin Page */
+        iframe {
+            width: 1200px; /* Width must be large enough to show the full admin table */
+            height: 1500px;
+            position: absolute;
+            
+            /* --- ALIGNMENT CONTROLS --- */
+            /* Start with these, then tweak them to move the 'Fire' button */
+            top: -200px;  
+            left: -150px; 
+            
+            /* --- VISIBILITY --- */
+            /* Keep at 0.5 to see what you are doing. Change to 0.001 for the final attack. */
+            opacity: 0.5; 
+            z-index: 100;
+            border: none;
+        }
+
+        /* Optional: A visual guide to show where the 'Reply' button usually sits */
+        .target-spot {
+            position: absolute;
+            top: 20px; /* Approximate location of the bot's click */
+            left: 20px;
+            width: 100px;
+            height: 40px;
+            background: rgba(255, 0, 0, 0.3);
+            z-index: 1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="target-spot">REPLY ZONE</div>
+        <iframe src="https://layoffs.quoccacorp.com/admin"></iframe>
+    </div>
+</body>
+</html>
