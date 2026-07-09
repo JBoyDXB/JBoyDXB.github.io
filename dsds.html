@@ -1,57 +1,159 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Clickjacking Lab</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            overflow: hidden;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You're Invited! 🎉</title>
 
-        /* This is the container the bot will see */
-        .wrapper {
-            width: 800px;
-            height: 600px;
-            position: relative;
-            background-color: white;
-        }
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
 
-        /* The target Admin Page */
-        iframe {
-            width: 1200px; /* Width must be large enough to show the full admin table */
-            height: 1500px;
-            position: absolute;
-            
-            /* --- ALIGNMENT CONTROLS --- */
-            /* Start with these, then tweak them to move the 'Fire' button */
-            top: -200px;  
-            left: -150px; 
-            
-            /* --- VISIBILITY --- */
-            /* Keep at 0.5 to see what you are doing. Change to 0.001 for the final attack. */
-            opacity: 0.5; 
-            z-index: 100;
-            border: none;
-        }
+body{
+    background:linear-gradient(135deg,#ff4e8a,#7b2ff7);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+}
 
-        /* Optional: A visual guide to show where the 'Reply' button usually sits */
-        .target-spot {
-            position: absolute;
-            top: 20px; /* Approximate location of the bot's click */
-            left: 20px;
-            width: 100px;
-            height: 40px;
-            background: rgba(255, 0, 0, 0.3);
-            z-index: 1;
-            pointer-events: none;
-        }
-    </style>
+.card{
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(15px);
+    padding:45px;
+    border-radius:25px;
+    max-width:700px;
+    width:90%;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+h3{
+    letter-spacing:4px;
+    color:#ffe082;
+    margin-bottom:10px;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+.subtitle{
+    font-size:1.2rem;
+    margin-bottom:30px;
+    opacity:.9;
+}
+
+.details{
+    background:rgba(255,255,255,.15);
+    padding:25px;
+    border-radius:20px;
+    margin:25px 0;
+}
+
+.details p{
+    margin:12px 0;
+    font-size:1.1rem;
+}
+
+button{
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    font-size:18px;
+    cursor:pointer;
+    background:white;
+    color:#7b2ff7;
+    font-weight:bold;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+#reply{
+    margin-top:25px;
+    font-size:1.3rem;
+    display:none;
+}
+
+.confetti{
+    position:fixed;
+    width:10px;
+    height:10px;
+    top:-10px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+</style>
 </head>
+
 <body>
-    <div class="wrapper">
-        <div class="target-spot">REPLY ZONE</div>
-        <iframe src="https://layoffs.quoccacorp.com/admin"></iframe>
-    </div>
+
+<div class="card">
+
+<h3>✨ YOU'RE INVITED ✨</h3>
+
+<h1>🎉 Sarah's 22nd Birthday 🎂</h1>
+
+<p class="subtitle">
+Come celebrate an unforgettable night of good food, music, drinks and great company!
+</p>
+
+<div class="details">
+<p>📅 <strong>Date:</strong> Saturday, 15 August</p>
+<p>🕖 <strong>Time:</strong> 7:00 PM</p>
+<p>📍 <strong>Venue:</strong> The Rooftop Lounge</p>
+<p>👗 <strong>Dress Code:</strong> Cocktail / Party Chic ✨</p>
+</div>
+
+<p>We can't wait to celebrate with you! 💖</p>
+
+<br>
+
+<button onclick="rsvp()">🎉 I'll Be There!</button>
+
+<div id="reply">
+🥳 Thanks for RSVPing! See you at the party!
+</div>
+
+</div>
+
+<script>
+function rsvp(){
+
+document.getElementById("reply").style.display="block";
+
+for(let i=0;i<120;i++){
+
+const c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.background=`hsl(${Math.random()*360},100%,60%)`;
+c.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(c);
+
+setTimeout(()=>{
+c.remove();
+},5000);
+
+}
+}
+</script>
+
 </body>
 </html>
